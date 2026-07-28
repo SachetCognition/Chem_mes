@@ -28,7 +28,7 @@ cp "$HERE/rheinwerk-theme.jspf" WEB-INF/jsp/brand/
 
 python3 "$HERE/patch_jsps.py" "$WORK/WEB-INF/jsp"
 
-cp "$JAR" "$JAR.orig"
+[ -f "$JAR.orig" ] || cp "$JAR" "$JAR.orig"
 zip -q "$JAR" \
     WEB-INF/jsp/qcadooView/login.jsp \
     WEB-INF/jsp/qcadooView/main.jsp \
