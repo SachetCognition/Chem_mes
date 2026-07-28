@@ -1,0 +1,118 @@
+<style type="text/css">
+/* ================================================================
+   Rheinwerk Chemie GmbH - modern MES theme
+   Palette: primary #004A96, dark #00305F, accent #21A0D2, green #65AC1E
+   ================================================================ */
+:root {
+    --rw-primary: #004A96;
+    --rw-primary-dark: #00305F;
+    --rw-accent: #21A0D2;
+    --rw-green: #65AC1E;
+    --rw-bg: #f4f7fa;
+}
+
+body {
+    font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* ---- top header (main.jsp) ---- */
+#mainTopMenu.pageTopHeader {
+    background: linear-gradient(90deg, #00305F 0%, #004A96 55%, #0A5CAD 100%) !important;
+    border-bottom: 3px solid #21A0D2 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.rwBrand {
+    display: inline-block;
+    cursor: pointer;
+    padding: 4px 10px 2px 12px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+.rwBrandName {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+.rwBrandName .rwSquare {
+    display: inline-block;
+    width: 11px; height: 11px;
+    margin-right: 7px;
+    background: #21A0D2;
+    box-shadow: 3px 3px 0 #65AC1E;
+}
+.rwBrandSub {
+    font-size: 9.5px;
+    font-weight: 400;
+    color: #9DC3E6;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    margin-top: 1px;
+}
+
+/* menu logo box: dark, flat, modern */
+.logoDropdownBoxToggle .logo,
+.logoDropdownBox.open .logoDropdownBoxToggle .logo {
+    background: rgba(255,255,255,0.06) !important;
+    border: 1px solid rgba(255,255,255,0.22) !important;
+    border-right: none !important;
+    padding: 6px 6px 6px 5px !important;
+}
+.logoDropdownBoxToggle .arrow,
+.logoDropdownBox.open .logoDropdownBoxToggle .arrow {
+    background: #21A0D2 !important;
+    border: 1px solid #1b86b0 !important;
+}
+.headerSearchForm {
+    background: #00305F !important;
+    border-color: #21A0D2 !important;
+}
+
+/* ---- window / ribbon styling (inner screens) ---- */
+#window .windowHeader,
+.windowHeader {
+    background: linear-gradient(90deg, #00305F, #004A96) !important;
+    color: #fff !important;
+}
+#windowHeader span, .windowHeader span {
+    color: #fff !important;
+}
+#q_row1_out {
+    background: linear-gradient(90deg, #00305F 0%, #004A96 60%, #0A5CAD 100%) !important;
+}
+.q_row2_out {
+    background: #eef3f8 !important;
+    border-bottom: 1px solid #d3dfeb !important;
+}
+
+/* jqGrid headers */
+.ui-jqgrid .ui-jqgrid-htable th,
+.ui-jqgrid .ui-jqgrid-hdiv {
+    background: #eaf1f8 !important;
+    color: #00305F !important;
+    font-weight: 600 !important;
+}
+.ui-state-default, .ui-widget-header {
+    background-image: none !important;
+}
+.ui-widget-header {
+    background: #eaf1f8 !important;
+    color: #00305F !important;
+    border-color: #d3dfeb !important;
+}
+
+/* selected grid rows */
+.ui-state-highlight, .ui-widget-content .ui-state-highlight {
+    background: #d5e8f7 !important;
+    border-color: #21A0D2 !important;
+}
+
+/* links */
+a { color: #004A96; }
+
+/* scrollbars (webkit) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #eef2f6; }
+::-webkit-scrollbar-thumb { background: #b9c9d9; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #94aabf; }
+</style>
