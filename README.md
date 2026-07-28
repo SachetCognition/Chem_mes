@@ -1,31 +1,56 @@
-<a href="https://qcadoo.com"><img src="https://cloud.githubusercontent.com/assets/513146/25782749/bc50ca98-3350-11e7-8837-64fde0f16d48.png" alt="qcadoo MES" /></a>
-![beautiful screenshot](https://cloud.githubusercontent.com/assets/513146/25784436/63e0b7c0-336d-11e7-8124-75f860e6f1f0.png)
-# qcadoo MES
+# Rheinwerk Chemie GmbH — Plant MES
 
-qcadoo MES is an Internet application for production management targeted at small and medium companies.It combines the functions of large ERP systems, adapting it to the specific character of Small and Medium Companies.
+Manufacturing Execution System for **Rheinwerk Chemie GmbH**, a fictional chemical
+plant. Built on the open-source [qcadoo MES](https://qcadoo.com) platform and
+rebranded with a modern chemical-industry theme (see
+[`mes-application/branding/`](mes-application/branding/)).
+
+It manages the full production lifecycle for chemical manufacturing: product
+master data, technologies/BOMs, production orders and tracking, warehouse
+resources and documents (GRN/IGIN/IGRN), deliveries, and maintenance.
 
 ## Quick start
 
-Choose one of the following options:
+Requirements: JDK 8, Maven, PostgreSQL.
 
-1. Download the latest binary stable release from
-   [GitHub Releases](https://github.com/qcadoo/mes/releases/latest)
-2. Build qcadoo MES from sources
-   with [this instruction](https://qcadoo.atlassian.net/wiki/display/QCDMESDOC/Building+MES+from+source+code+-+tutorial)
+1. Create a PostgreSQL database (e.g. `mes`) and configure
+   `mes-application/conf/tomcat/db.properties`.
+2. Build the tomcat package:
 
-## Community vs Commercial version
+   ```bash
+   mvn install -Ptomcat -DskipTests
+   ```
 
-qcadoo MES comes in two different versions:
-- Community version - the Open Source version from this repo
-- Commercial version - the version developed and sold by [Qcadoo Limited](https://qcadoo.com/en/)
+3. Apply the Rheinwerk branding to the packaged distribution (the framework
+   JSPs ship inside the `qcadoo-view` jar, so the theme is patched into the jar):
 
+   ```bash
+   ./mes-application/branding/apply-branding.sh \
+       mes-application/target/tomcat-archiver/mes-application
+   ```
 
-Commercial version provides i.e.
-- full support
-- SaaS deployment
-- REST API for integration
-- ready integration modules with popular ERP software, Pipedrive, SCADA
-- additional features (like i.e. Gantt planning, warehouse material flow, maintenance planning module and others)
+4. Start Tomcat (a country locale is required, otherwise startup fails in
+   `Currency.getInstance`):
+
+   ```bash
+   JAVA_HOME=/path/to/jdk8 \
+   CATALINA_OPTS="-Xmx1536m -Duser.language=pl -Duser.country=PL" \
+   mes-application/target/tomcat-archiver/mes-application/bin/startup.sh
+   ```
+
+5. Open http://localhost:8080 and log in.
+
+## Branding
+
+The Rheinwerk Chemie GmbH identity (display name, login page, top navigation,
+screen theme) lives in [`mes-application/branding/`](mes-application/branding/)
+— see its README for details. The application display name is configured via
+`applicationDisplayName` in `mes-application/conf/<profile>/app.properties`.
+
+## Upstream
+
+Based on the qcadoo MES Community version. The commercial version is developed
+and sold by [Qcadoo Limited](https://qcadoo.com/en/).
 
 ## Licensing
 
